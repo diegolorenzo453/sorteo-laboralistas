@@ -1,3 +1,74 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  <ion-header translucent="true">
+    <ion-toolbar class="topbar">
+      <ion-title>Sorteo</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content [scrollY]="true">
+    <div class="screen-shell">
+      <section class="hero">
+        <div class="hero-brand">
+          <img
+            class="hero-logo"
+            src="assets/logo-justicia-laboralista.svg"
+            alt="Logo de justicia laboralista" />
+          <div class="hero-copy">
+            <p class="eyebrow">Comida laboralista</p>
+            <h1>Sorteo para abogados, jueces y personal del juzgado</h1>
+          </div>
+        </div>
+        <p class="intro">
+          Elige un número al azar para repartir de forma sencilla a los participantes de la comida
+          entre abogados laboralistas, jueces y personal del juzgado.
+        </p>
+        <div class="hero-tags">
+          <span>Abogados laboralistas</span>
+          <span>Jueces</span>
+          <span>Comida laboralista</span>
+          <span>Personal del juzgado</span>
+        </div>
+      </section>
+
+      <ion-card class="raffle-card">
+        <ion-card-content>
+          <p class="card-kicker">Participantes de la comida</p>
+          <div class="field-group">
+            <label for="minimo">Número inicial</label>
+            <div class="input-shell">
+              <input
+                class="app-input"
+                id="minimo"
+                type="number"
+                inputmode="numeric"
+                [(ngModel)]="minimo"
+                placeholder="Ej. 403" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="maximo">Número final</label>
+            <div class="input-shell">
+              <input
+                class="app-input"
+                id="maximo"
+                type="number"
+                inputmode="numeric"
+                [(ngModel)]="maximo"
+                placeholder="Ej. 5234" />
+            </div>
+          </div>
+
+          <button type="button" class="primary-action" (click)="sortear()">
+            Sortear número
+          </button>
+
+          <div class="resultado" *ngIf="resultado !== null">
+            <p class="resultado-label">Número seleccionado</p>
+            <h2>{{ resultado }}</h2>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </ion-content>
 </ion-app>
